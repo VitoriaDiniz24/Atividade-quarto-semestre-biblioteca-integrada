@@ -1,0 +1,391 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f5f9;
+    color: #263449;
+    min-height: 100vh;
+}
+
+/* LOGIN E CADASTRO */
+
+.pagina-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #102b46, #24577c);
+}
+
+.login-container {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.login-logo {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.login-container h1 {
+    color: #173b5c;
+    margin-bottom: 8px;
+}
+
+.subtitulo {
+    color: #788696;
+    margin-bottom: 30px;
+}
+
+.login-container form {
+    text-align: left;
+}
+
+/* CAMPOS */
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd4df;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus,
+select:focus {
+    border-color: #2878ad;
+    box-shadow: 0 0 0 2px rgba(40, 120, 173, 0.12);
+}
+
+/* BOTÕES */
+
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.88;
+}
+
+.botao-principal {
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px;
+    background: #1d5b85;
+    color: white;
+    font-weight: bold;
+}
+
+.botao-secundario {
+    margin-top: 10px;
+    background: #e3e8ef;
+    color: #263449;
+}
+
+.botao-editar {
+    background: #e5a83b;
+    color: white;
+    margin: 2px;
+}
+
+.botao-excluir {
+    background: #c94c4c;
+    color: white;
+    margin: 2px;
+}
+
+.botao-sair {
+    background: #c94c4c;
+    color: white;
+}
+
+/* LINKS */
+
+.texto-link {
+    margin-top: 25px;
+    color: #788696;
+    font-size: 14px;
+}
+
+a {
+    color: #1d5b85;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    background: #173b5c;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.cabecalho h1 {
+    font-size: 24px;
+}
+
+.cabecalho nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cabecalho nav a {
+    color: white;
+}
+
+.cabecalho nav a.ativo {
+    border-bottom: 2px solid #e5a83b;
+    padding-bottom: 5px;
+}
+
+/* CONTEÚDO */
+
+.conteudo {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+.titulo-pagina {
+    margin-bottom: 25px;
+}
+
+.titulo-pagina h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.titulo-pagina p {
+    color: #788696;
+}
+
+.painel {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.painel h3 {
+    margin-bottom: 20px;
+    color: #173b5c;
+}
+
+.grade-formulario {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px 20px;
+}
+
+.grade-formulario label {
+    margin-top: 5px;
+}
+
+/* TABELAS */
+
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    white-space: nowrap;
+}
+
+th,
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e5e9ef;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #edf2f7;
+    color: #173b5c;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+/* MENSAGENS */
+
+.mensagem {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.sucesso {
+    color: #21834a;
+}
+
+.erro {
+    color: #c0392b;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+    .cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cabecalho nav {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .grade-formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .login-container {
+        padding: 25px;
+    }
+
+    .conteudo {
+        width: 94%;
+    }
+
+    .painel {
+        padding: 17px;
+    }
+}
+
+/* AUTOCOMPLETE DE AUTORES */
+
+.campo-autor {
+    position: relative;
+}
+
+.lista-sugestoes-autores {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #ccd4df;
+    border-radius: 7px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.sugestao-autor {
+    padding: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #263449;
+    transition: background 0.2s;
+}
+
+.sugestao-autor:hover {
+    background: #edf2f7;
+    color: #1d5b85;
+}
+
+/* AJUSTES DO AUTOCOMPLETE */
+
+.campo-autor {
+    position: relative;
+}
+
+.lista-sugestoes-autores {
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid #ccd4df;
+    border-radius: 0 0 7px 7px;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.sugestao-autor {
+    padding: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #263449;
+    transition: background 0.2s;
+}
+
+.sugestao-autor:hover {
+    background: #edf2f7;
+    color: #1d5b85;
+}
+/* PADRONIZAÇÃO DO MENU SUPERIOR */
+
+.cabecalho nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.cabecalho nav a {
+    display: inline-block;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.cabecalho nav a:hover,
+.cabecalho nav a.ativo {
+    border-bottom-color: #e5a83b;
+    text-decoration: none;
+}
+
+/* IDENTIFICACAO DO USUARIO LOGADO NO CABECALHO */
+
+.badge-usuario {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autores - BookFlow</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="cabecalho">
+        <h1>BookFlow</h1>
+
+        <nav>
+            <a href="livros.html">Livros</a>
+            <a href="autores.html" class="ativo">Autores</a>
+            <a href="emprestimos.html">Empréstimos</a>
+            <span id="infoUsuario" class="badge-usuario"></span>
+            <button onclick="sair()" class="botao-sair">Sair</button>
+        </nav>
+    </header>
+
+    <main class="conteudo">
+        <section class="titulo-pagina">
+            <h2>Gerenciamento de autores</h2>
+            <p id="subtituloAutores">Cadastre, consulte, edite e remova autores.</p>
+        </section>
+
+        <section class="painel" id="painelCadastroAutor" hidden>
+            <h3 id="tituloFormulario">Cadastrar autor</h3>
+
+            <form id="autorForm">
+                <input type="hidden" id="autorId">
+
+                <div class="grade-formulario">
+                    <div>
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" required>
+                    </div>
+
+                    <div>
+                        <label for="nacionalidade">Nacionalidade</label>
+                        <input type="text" id="nacionalidade">
+                    </div>
+                </div>
+
+                <button type="submit" class="botao-principal">Salvar autor</button>
+                <button type="button" id="cancelarEdicao" class="botao-secundario" hidden>
+                    Cancelar edição
+                </button>
+
+                <p id="mensagem" class="mensagem"></p>
+            </form>
+        </section>
+
+        <section class="painel">
+            <h3>Autores cadastrados</h3>
+
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Nacionalidade</th>
+                            <th id="colunaAcoesAutores">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaAutores"></tbody>
+                </table>
+            </div>
+
+            <p id="mensagemLista" class="mensagem"></p>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/autores.js"></script>
+</body>
+
+</html>

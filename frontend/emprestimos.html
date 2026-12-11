@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empréstimos - BookFlow</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="cabecalho">
+        <h1>BookFlow</h1>
+
+        <nav>
+            <a href="livros.html">Livros</a>
+            <a href="autores.html">Autores</a>
+            <a href="emprestimos.html" class="ativo">Empréstimos</a>
+            <span id="infoUsuario" class="badge-usuario"></span>
+            <button onclick="sair()" class="botao-sair">Sair</button>
+        </nav>
+    </header>
+
+    <main class="conteudo">
+        <section class="titulo-pagina">
+            <h2>Gerenciamento de empréstimos</h2>
+            <p id="subtituloEmprestimos">Realize empréstimos, acompanhe prazos e registre devoluções.</p>
+        </section>
+
+        <section class="painel">
+            <h3>Realizar empréstimo</h3>
+
+            <form id="emprestimoForm">
+                <div class="grade-formulario">
+                    <div id="campoUsuarioContainer" hidden>
+                        <label for="usuario_id">Usuário (Leitor)</label>
+                        <select id="usuario_id">
+                            <option value="">Selecione um usuário</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="livro_id">Livro disponível</label>
+                        <select id="livro_id" required>
+                            <option value="">Selecione um livro</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="dias_prazo">Prazo para devolução (dias)</label>
+                        <input type="number" id="dias_prazo" min="1" value="7" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="botao-principal">
+                    Realizar empréstimo
+                </button>
+
+                <p id="mensagem" class="mensagem"></p>
+            </form>
+        </section>
+
+        <section class="painel">
+            <h3 id="tituloListaEmprestimos">Empréstimos cadastrados</h3>
+
+            <div class="grade-formulario">
+                <div>
+                    <label for="filtroStatus">Filtrar por status</label>
+                    <select id="filtroStatus">
+                        <option value="">Todos</option>
+                        <option value="ativo">Ativo</option>
+                        <option value="devolvido">Devolvido</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuário</th>
+                            <th>Livro</th>
+                            <th>Data do empréstimo</th>
+                            <th>Data prevista</th>
+                            <th>Devolução</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaEmprestimos"></tbody>
+                </table>
+            </div>
+
+            <p id="mensagemLista" class="mensagem"></p>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/emprestimos.js"></script>
+</body>
+
+</html>
